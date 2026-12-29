@@ -26,10 +26,10 @@ __global__ void kernel(int *arr, int *brr, int *crr, int n){
                 int b_row = i * TILE + ty*TR + k1;
                 A[ty*TR + k1][tx*TC + k2] = ((row+k1 < n) && (a_col < n)) ? arr[(row+k1)*n+a_col] : 0;
                 B[ty*TR + k1][tx*TC + k2] = ((col+k2 < n) && (b_row < n)) ? brr[b_row*n+(col+k2)] : 0; 
-                __syncthreads();
             }
             
         }
+        __syncthreads();
         for(int j=0;j<TILE;j++){
             for(int k1=0; k1<TR; k1++){
                 for(int k2=0; k2<TC; k2++)
